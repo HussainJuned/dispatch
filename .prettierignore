@@ -1,0 +1,6 @@
+resources/js/components/ui/*
+resources/js/ziggy.js
+resources/views/mail/*
+# Third-party libraries copied into the project
+resources/vendor/*
+resources/fonts/*

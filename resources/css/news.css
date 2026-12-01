@@ -1,0 +1,85 @@
+/* The public newspaper. Tailwind v4; the paper's look lives in the tokens below. */
+@import 'tailwindcss' source(none);
+@source '../views/news';
+@source '../views/errors';
+@source '../views/vendor/pagination';
+
+@theme {
+    --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --color-paper: #fbfaf7;
+    --color-ink: #14110f;
+    --color-muted: #5c5752;
+    --color-rule: #d9d4cc;
+    --color-accent: #b3261e;
+    --color-tint: #f2efe9;
+}
+
+@layer base {
+    html {
+        @apply bg-paper text-ink font-sans antialiased;
+    }
+    ::selection {
+        @apply bg-accent text-white;
+    }
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-accent;
+    }
+}
+
+@layer components {
+    .kicker {
+        @apply text-[0.7rem] font-semibold tracking-[0.12em] text-accent uppercase;
+    }
+    .headline {
+        @apply font-serif font-semibold tracking-tight text-balance;
+    }
+    .headline-link {
+        @apply decoration-1 underline-offset-4 hover:underline;
+    }
+    .meta {
+        @apply text-xs text-muted;
+    }
+    .section-title {
+        @apply flex items-baseline justify-between border-t-2 border-ink pt-2 font-serif text-xl font-bold;
+    }
+
+    /* Article text, from the editor's HTML. */
+    .story {
+        @apply font-serif text-[1.15rem] leading-[1.75] text-ink;
+    }
+    .story > * + * {
+        @apply mt-5;
+    }
+    .story h2 {
+        @apply mt-9 font-serif text-2xl font-bold tracking-tight;
+    }
+    .story h3 {
+        @apply mt-7 text-xl font-bold;
+    }
+    .story a {
+        @apply text-accent underline underline-offset-2;
+    }
+    .story blockquote {
+        @apply my-8 border-l-4 border-accent pl-5 text-2xl leading-snug font-semibold italic;
+    }
+    .story ul {
+        @apply list-disc pl-6;
+    }
+    .story ol {
+        @apply list-decimal pl-6;
+    }
+    .story img {
+        @apply h-auto max-w-full;
+    }
+    .story:not(.plain) > p:first-child::first-letter {
+        @apply float-left mt-1 mr-2 font-serif text-[3.6rem] leading-[0.85] font-bold;
+    }
+
+    .field {
+        @apply mt-1 w-full border border-rule bg-white px-3 py-2 text-base outline-none focus:border-ink;
+    }
+    .button {
+        @apply inline-flex items-center justify-center gap-2 bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent;
+    }
+}

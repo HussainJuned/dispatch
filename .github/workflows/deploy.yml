@@ -1,0 +1,38 @@
+# Every push to main sends the code to the server, where ~/dispatch/deploy.sh builds and restarts
+# the app, and goes back to the previous version if the home page doesn't answer. The deploy key
+# can only run that script (a forced command). Set up once, in Settings → Secrets and variables:
+#   variable DEPLOY_HOST      the server, e.g. ubuntu@203.0.113.10
+#   variable DEPLOY_HOST_KEY  its SSH host key line (ssh-keyscan -t ed25519 <ip>)
+#   secret   DEPLOY_KEY       the private key whose public half is in the server's authorized_keys
+# Without DEPLOY_HOST (a fork, say) the job is skipped. See deploy/README.md.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_HOST != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Send the code to the server
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_HOST_KEY: ${{ vars.DEPLOY_HOST_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          # The server's own key, so the code can't be sent to an impostor.
+          printf '%s\n' "$DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
+          git archive --format=tar.gz HEAD | ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes "$DEPLOY_HOST"

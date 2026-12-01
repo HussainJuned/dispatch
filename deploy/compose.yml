@@ -1,0 +1,69 @@
+# Dispatch on the server: ~/dispatch/compose.yml (copied from deploy/compose.yml by deploy.sh).
+# ~/dispatch/app = the code (git archive), ~/dispatch/.env = settings and secrets,
+# ~/dispatch/storage = uploaded photos, logs and caches. A reverse proxy (Caddy) on the shared
+# "web" network passes the site's domain to "dispatch"; the database is only reachable by the
+# app (network "internal").
+services:
+  dispatch:
+    build:
+      context: ./app
+      dockerfile: deploy/Dockerfile
+    image: dispatch-app
+    container_name: dispatch
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # serversideup/php: run migrations, storage:link and the config/route/view caches on start.
+      AUTORUN_ENABLED: "true"
+      PHP_OPCACHE_ENABLE: "1"
+      PHP_UPLOAD_MAX_FILE_SIZE: 12M
+      PHP_POST_MAX_SIZE: 16M
+    volumes:
+      - ./storage:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [web, internal]
+
+  # Runs Laravel's scheduler (routes/console.php): the demo's nightly reset.
+  scheduler:
+    image: dispatch-app
+    container_name: dispatch-scheduler
+    restart: unless-stopped
+    command: ["php", "/var/www/html/artisan", "schedule:work"]
+    env_file: .env
+    volumes:
+      - ./storage:/var/www/html/storage
+    depends_on:
+      dispatch:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "healthcheck-schedule"]
+      start_period: 10s
+    networks: [internal]
+
+  db:
+    image: mariadb:11.4
+    container_name: dispatch-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_USER: ${DB_USERNAME}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+volumes:
+  db:
+
+networks:
+  web:
+    external: true
+  internal:

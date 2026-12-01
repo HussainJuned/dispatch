@@ -1,0 +1,92 @@
+# Checks every push and pull request to main, without changing any file: a style problem or a
+# failing test turns the run red. Fix locally with `npm run format`, `npm run lint` and
+# `vendor/bin/pint`, then push again.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Front end (Prettier, ESLint, TypeScript)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # vite.config.ts and ssr.tsx take ziggy-js from Composer's vendor/ (tightenco/ziggy).
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Install Composer packages
+        run: composer install --no-interaction --no-progress --prefer-dist --no-scripts
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Prettier
+        run: npm run format:check
+
+      - name: ESLint
+        run: npx eslint .
+
+      - name: TypeScript
+        run: npm run types
+
+  php:
+    name: PHP (Pint, Pest)
+    runs-on: ubuntu-latest
+    # The tests run on MariaDB 11.4, the database the live site uses (the migrations use
+    # MySQL-only collations, which SQLite rejects).
+    services:
+      db:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: testing
+          MARIADB_ROOT_PASSWORD: testing
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3' # the server's version (deploy/Dockerfile)
+          extensions: gd, exif, intl, bcmath, pdo_mysql
+          coverage: none
+
+      - name: Install Composer packages
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Pint (PHP style)
+        run: vendor/bin/pint --test
+
+      - name: Pest (tests on MariaDB)
+        env:
+          # Set here, these win over phpunit.xml's SQLite defaults (which stay for local runs).
+          DB_CONNECTION: mysql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: testing
+          DB_USERNAME: root
+          DB_PASSWORD: testing
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          vendor/bin/pest

@@ -1,0 +1,239 @@
+/* The admin (React). The public paper has its own stylesheet, news.css. */
+@import 'tailwindcss';
+
+@theme {
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.87 0 0);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.87 0 0);
+}
+
+
+/* TipTap Editor Styles */
+.ProseMirror {
+    @apply outline-none;
+}
+
+/* Space between paragraphs, as on the paper. */
+.ProseMirror > * + * {
+    margin-top: 0.85em;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    @apply pointer-events-none float-left h-0 text-slate-400;
+}
+
+.ProseMirror h1 {
+    @apply mt-6 mb-4 text-3xl font-bold;
+}
+
+.ProseMirror h2 {
+    @apply mt-5 mb-3 text-2xl font-bold;
+}
+
+.ProseMirror h3 {
+    @apply mt-4 mb-2 text-xl font-bold;
+}
+
+.ProseMirror ul {
+    @apply my-4 list-inside list-disc;
+}
+
+.ProseMirror ol {
+    @apply my-4 list-inside list-decimal;
+}
+
+.ProseMirror blockquote {
+    @apply my-4 border-l-4 border-slate-300 pl-4 italic;
+}
+
+.ProseMirror code {
+    @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-sm;
+}
+
+.ProseMirror pre {
+    @apply my-4 overflow-x-auto rounded bg-slate-100 p-4;
+}
+
+.ProseMirror pre code {
+    @apply bg-transparent p-0;
+}
+
+.ProseMirror hr {
+    @apply my-6 border-slate-300;
+}
+
+.ProseMirror a {
+    @apply text-indigo-600 underline hover:text-indigo-800;
+}
+
+.ProseMirror img {
+    @apply my-4 h-auto max-w-full rounded-lg;
+}
+
+/* Formatted Content Styles for News Detail Page */
+.formatted-content {
+    @apply leading-relaxed text-gray-800;
+    font-size: 1.125rem;
+    line-height: 1.8;
+}
+
+.formatted-content h1 {
+    @apply mt-8 mb-6 text-4xl leading-tight font-bold text-gray-900;
+}
+
+.formatted-content h2 {
+    @apply mt-7 mb-5 text-3xl leading-tight font-bold text-gray-900;
+}
+
+.formatted-content h3 {
+    @apply mt-6 mb-4 text-2xl leading-snug font-semibold text-gray-900;
+}
+
+.formatted-content h4 {
+    @apply mt-5 mb-3 text-xl font-semibold text-gray-800;
+}
+
+.formatted-content h5 {
+    @apply mt-4 mb-2 text-lg font-semibold text-gray-800;
+}
+
+.formatted-content h6 {
+    @apply mt-4 mb-2 text-base font-semibold text-gray-800;
+}
+
+.formatted-content p {
+    @apply mb-6 leading-relaxed text-gray-700;
+}
+
+.formatted-content a {
+    @apply text-blue-600 underline decoration-2 underline-offset-2 transition-colors hover:text-blue-800;
+}
+
+.formatted-content strong,
+.formatted-content b {
+    @apply font-bold text-gray-900;
+}
+
+.formatted-content em,
+.formatted-content i {
+    @apply italic;
+}
+
+.formatted-content ul {
+    @apply mb-6 ml-6 list-outside list-disc space-y-2;
+}
+
+.formatted-content ol {
+    @apply mb-6 ml-6 list-outside list-decimal space-y-2;
+}
+
+.formatted-content li {
+    @apply pl-2 leading-relaxed text-gray-700;
+}
+
+.formatted-content li > ul,
+.formatted-content li > ol {
+    @apply mt-2 mb-2;
+}
+
+.formatted-content blockquote {
+    @apply my-6 rounded-r-lg border-l-4 border-blue-500 bg-blue-50 py-4 pr-4 pl-6 text-gray-700 italic;
+}
+
+.formatted-content blockquote p {
+    @apply mb-0;
+}
+
+.formatted-content code {
+    @apply rounded bg-gray-100 px-2 py-1 font-mono text-sm text-red-600;
+}
+
+.formatted-content pre {
+    @apply my-6 overflow-x-auto rounded-lg bg-gray-900 p-6 text-gray-100;
+}
+
+.formatted-content pre code {
+    @apply bg-transparent p-0 text-gray-100;
+}
+
+.formatted-content img {
+    @apply my-6 h-auto max-w-full rounded-lg shadow-md;
+}
+
+.formatted-content hr {
+    @apply my-8 border-gray-300;
+}
+
+.formatted-content table {
+    @apply my-6 w-full border-collapse text-sm;
+}
+
+.formatted-content thead {
+    @apply bg-gray-100;
+}
+
+.formatted-content th {
+    @apply border border-gray-300 px-4 py-3 text-left font-semibold text-gray-900;
+}
+
+.formatted-content td {
+    @apply border border-gray-300 px-4 py-3 text-gray-700;
+}
+
+.formatted-content tr:hover {
+    @apply bg-gray-50;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .formatted-content {
+        font-size: 1rem;
+    }
+
+    .formatted-content h1 {
+        @apply text-3xl;
+    }
+
+    .formatted-content h2 {
+        @apply text-2xl;
+    }
+
+    .formatted-content h3 {
+        @apply text-xl;
+    }
+}
