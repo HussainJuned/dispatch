@@ -86,7 +86,9 @@ test('the sitemap lists published articles only', function () {
 
 test('the demo paper asks search engines to stay away', function () {
     config(['dispatch.noindex' => true]);
-    $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /');
+    $this->get('/robots.txt')->assertOk()->assertSee('User-agent: *
+Disallow: /
+', false)->assertSee('User-agent: LinkedInBot');
     $this->get('/')->assertSee('<meta name="robots" content="noindex">', false);
 
     config(['dispatch.noindex' => false]);
@@ -118,4 +120,11 @@ test('the contact form quietly drops messages from bots', function () {
     ])->assertSessionHas('sent');
 
     Mail::assertNothingSent();
+});
+
+test('shared links get a preview picture: the article photo, or the front page', function () {
+    $this->get('/')->assertSee('<meta property="og:image" content="'.asset('og-image.jpg').'">', false);
+
+    $post = Post::factory()->create();
+    $this->get("/news/{$post->slug}")->assertSee('og:image', false);
 });

@@ -3,15 +3,13 @@
 @section('title', $post->meta_title ?: $post->title)
 @section('description', (string) ($post->meta_description ?: $post->summary))
 @section('canonical', route('article', $post->slug))
+@section('og_image', (string) $post->image_url)
 @if ($preview)
     @section('noindex', '1')
 @endif
 
 @push('meta')
     <meta property="og:type" content="article">
-    @if ($post->cover_image)
-        <meta property="og:image" content="{{ $post->cover_image }}">
-    @endif
     @if ($post->published_at)
         <meta property="article:published_time" content="{{ $post->published_at->toIso8601String() }}">
     @endif

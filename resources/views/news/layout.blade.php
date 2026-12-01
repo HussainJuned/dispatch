@@ -18,6 +18,8 @@
     <meta property="og:title" content="{{ $pageTitle ?: $siteName }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ url()->current() }}">
+    {{-- The picture on a shared link's card: the article's photo, or the front page. --}}
+    <meta property="og:image" content="{{ trim($__env->yieldContent('og_image')) ?: asset('og-image.jpg') }}">
     <meta name="twitter:card" content="summary_large_image">
     @stack('meta')
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
