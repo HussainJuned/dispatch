@@ -28,4 +28,6 @@ RUN install-php-extensions gd exif intl bcmath
 COPY --chown=www-data:www-data . /var/www/html
 COPY --from=vendor --chown=www-data:www-data /app/vendor /var/www/html/vendor
 COPY --from=assets --chown=www-data:www-data /app/public/build /var/www/html/public/build
+# Make the folders Laravel needs inside the (possibly empty) storage volume on start.
+COPY --chmod=755 deploy/storage-dirs.sh /etc/entrypoint.d/10-storage-dirs.sh
 USER www-data
