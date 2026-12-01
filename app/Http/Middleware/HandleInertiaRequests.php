@@ -17,7 +17,7 @@ class HandleInertiaRequests extends Middleware
 
         return [
             ...parent::share($request),
-            'site' => ['name' => config('dispatch.site_name')],
+            'site' => ['name' => config('dispatch.site_name'), 'developer' => config('dispatch.developer')],
             // Only what the admin shows, never the whole user row.
             'auth' => ['user' => $user?->only('id', 'name', 'email', 'role')],
             // The shared "try it" account: the admin shows a banner and hides what it can't do.

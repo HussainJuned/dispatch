@@ -2,7 +2,7 @@ import type { Config } from 'ziggy-js';
 
 /** What every admin page receives (app/Http/Middleware/HandleInertiaRequests.php). */
 export interface SharedData {
-    site: { name: string };
+    site: { name: string; developer: Developer | null };
     auth: { user: User };
     /** Signed in with the shared demo account. */
     demo: boolean;
@@ -16,4 +16,11 @@ export interface User {
     name: string;
     email: string;
     role: 'admin' | 'editor' | 'demo';
+}
+
+/** The credit shown on the paper and the login page (config/dispatch.php). */
+export interface Developer {
+    name: string;
+    url: string;
+    links: Record<string, string>;
 }

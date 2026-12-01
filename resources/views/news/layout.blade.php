@@ -96,7 +96,18 @@
             </div>
         </div>
         <div class="border-t border-white/15">
-            <p class="mx-auto max-w-6xl px-4 py-4 text-xs text-white/50">© {{ now()->year }} {{ $siteName }}, a fictional paper. Dispatch is MIT-licensed.</p>
+            <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4 text-xs text-white/50">
+                <p>© {{ now()->year }} {{ $siteName }}, a fictional paper. Dispatch is MIT-licensed.</p>
+                @if ($developer = config('dispatch.developer'))
+                    <p>
+                        Designed and built by
+                        <a href="{{ $developer['url'] }}" class="font-semibold text-white/80 underline-offset-2 hover:text-white hover:underline">{{ $developer['name'] }}</a>
+                        @foreach ($developer['links'] as $label => $href)
+                            · <a href="{{ $href }}" class="hover:text-white hover:underline" rel="me">{{ $label }}</a>
+                        @endforeach
+                    </p>
+                @endif
+            </div>
         </div>
     </footer>
 </body>

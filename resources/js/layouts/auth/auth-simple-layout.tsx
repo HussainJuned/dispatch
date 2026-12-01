@@ -1,4 +1,6 @@
 import { ui } from '@/components/admin/ui';
+import { type SharedData } from '@/types';
+import { usePage } from '@inertiajs/react';
 import { type PropsWithChildren } from 'react';
 
 interface AuthLayoutProps {
@@ -8,6 +10,8 @@ interface AuthLayoutProps {
 
 /** Sign-in pages: the paper's ink panel beside the form on wide screens, the form alone on phones. */
 export default function AuthSimpleLayout({ children, title, description }: PropsWithChildren<AuthLayoutProps>) {
+    const { developer } = usePage<SharedData>().props.site;
+
     return (
         <div className="grid min-h-svh bg-stone-50 lg:grid-cols-2">
             <div className="hidden flex-col justify-between bg-stone-950 p-10 text-stone-300 lg:flex">
@@ -20,6 +24,22 @@ export default function AuthSimpleLayout({ children, title, description }: Props
                         Write it, schedule it, publish it: the newsroom behind The Daily Ledger.
                     </p>
                     <p className="mt-4 text-sm text-stone-400">Laravel, React and Inertia. Open source under the MIT licence.</p>
+                    {developer && (
+                        <p className="mt-2 text-sm text-stone-400">
+                            Designed and built by{' '}
+                            <a href={developer.url} className="font-semibold text-white hover:underline">
+                                {developer.name}
+                            </a>
+                            {Object.entries(developer.links).map(([label, href]) => (
+                                <span key={label}>
+                                    {' · '}
+                                    <a href={href} className="hover:text-white hover:underline">
+                                        {label}
+                                    </a>
+                                </span>
+                            ))}
+                        </p>
+                    )}
                 </div>
                 <a href="/" className="text-sm text-stone-400 hover:text-white">
                     ← Back to the paper

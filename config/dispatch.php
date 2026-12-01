@@ -17,6 +17,16 @@ return [
     // Where the contact form's messages go (MAIL_FROM_ADDRESS when empty).
     'contact_email' => env('DISPATCH_CONTACT_EMAIL'),
 
+    // The credit in the paper's footer. Set DISPATCH_DEVELOPER_NAME to empty to hide it.
+    'developer' => env('DISPATCH_DEVELOPER_NAME', 'Amdad Hussain Juned') ? [
+        'name' => env('DISPATCH_DEVELOPER_NAME', 'Amdad Hussain Juned'),
+        'url' => env('DISPATCH_DEVELOPER_URL', 'https://hussainjuned.com'),
+        'links' => [
+            'GitHub' => 'https://github.com/HussainJuned/dispatch',
+            'LinkedIn' => 'https://www.linkedin.com/in/hussain-juned',
+        ],
+    ] : null,
+
     // Largest photo upload, in kilobytes.
     'max_upload_kb' => (int) env('DISPATCH_MAX_UPLOAD_KB', 5120),
 
