@@ -26,6 +26,12 @@ class NewsController extends Controller
             $lead = $featured->shift() ?? $this->listing()->first();
             $shown = collect([$lead?->id])->merge($featured->pluck('id'))->filter();
 
+            // Under the featured row: what editors marked trending, topped up with the newest
+            // so the block is always full.
+            $trending = $this->listing()->where('is_trending', true)->whereNotIn('id', $shown)->take(4)->get();
+            $trending = $trending->concat($this->listing()->whereNotIn('id', $shown->merge($trending->pluck('id')))->take(4 - $trending->count())->get());
+            $shown = $shown->merge($trending->pluck('id'));
+
             $sections = Category::ordered()->get()->map(fn (Category $section) => [
                 'section' => $section,
                 'posts' => $this->listing()->where('category_id', $section->id)->take(4)->get(),
@@ -34,7 +40,8 @@ class NewsController extends Controller
             return [
                 'lead' => $lead,
                 'featured' => $featured,
-                'latest' => $this->listing()->whereNotIn('id', $shown)->take(6)->get(),
+                'trending' => $trending,
+                'latest' => $this->listing()->whereNotIn('id', $shown)->take(4)->get(),
                 'sections' => $sections,
             ];
         });

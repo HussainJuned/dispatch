@@ -13,6 +13,19 @@
                         @endforeach
                     </div>
                 @endif
+
+                @if ($trending->isNotEmpty())
+                    <section class="mt-10" aria-labelledby="trending">
+                        <h2 id="trending" class="section-title">Trending</h2>
+                        <div class="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                            @foreach ($trending as $post)
+                                <div @class(['border-t border-rule pt-5' => $loop->index >= 2, 'max-sm:border-t max-sm:border-rule max-sm:pt-5' => $loop->index === 1])>
+                                    @include('news.partials.card', ['post' => $post, 'size' => 'compact'])
+                                </div>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
             </div>
 
             <aside class="space-y-10">
