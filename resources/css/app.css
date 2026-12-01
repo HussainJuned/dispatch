@@ -41,7 +41,6 @@
     --sidebar-ring: oklch(0.87 0 0);
 }
 
-
 /* TipTap Editor Styles */
 .ProseMirror {
     @apply outline-none;
