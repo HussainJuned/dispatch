@@ -13,22 +13,9 @@
                         @endforeach
                     </div>
                 @endif
-
-                @if ($trending->isNotEmpty())
-                    <section class="mt-10" aria-labelledby="trending">
-                        <h2 id="trending" class="section-title">Trending</h2>
-                        <div class="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-                            @foreach ($trending as $post)
-                                <div @class(['border-t border-rule pt-5' => $loop->index >= 2, 'max-sm:border-t max-sm:border-rule max-sm:pt-5' => $loop->index === 1])>
-                                    @include('news.partials.card', ['post' => $post, 'size' => 'compact'])
-                                </div>
-                            @endforeach
-                        </div>
-                    </section>
-                @endif
             </div>
 
-            <aside class="space-y-10">
+            <aside>
                 <section aria-labelledby="latest">
                     <h2 id="latest" class="section-title">Latest</h2>
                     <ul class="mt-2 divide-y divide-rule">
@@ -37,8 +24,24 @@
                         @endforeach
                     </ul>
                 </section>
-                @include('news.partials.most-read')
             </aside>
+        </div>
+
+        {{-- Trending and Most read side by side, across the page. --}}
+        <div class="mt-14 grid gap-10 lg:grid-cols-[1fr_18rem]">
+            @if ($trending->isNotEmpty())
+                <section aria-labelledby="trending">
+                    <h2 id="trending" class="section-title">Trending</h2>
+                    <div class="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                        @foreach ($trending as $post)
+                            <div @class(['border-t border-rule pt-5' => $loop->index >= 2, 'max-sm:border-t max-sm:border-rule max-sm:pt-5' => $loop->index === 1])>
+                                @include('news.partials.card', ['post' => $post, 'size' => 'compact'])
+                            </div>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
+            <aside>@include('news.partials.most-read')</aside>
         </div>
 
         @foreach ($sections as $block)
@@ -49,7 +52,7 @@
                 </h2>
                 <div class="mt-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($block['posts'] as $post)
-                        @include('news.partials.card', ['post' => $post, 'showSection' => false, 'showSummary' => false])
+                        @include('news.partials.card', ['post' => $post, 'showSection' => false])
                     @endforeach
                 </div>
             </section>

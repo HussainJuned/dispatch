@@ -41,7 +41,7 @@ class NewsController extends Controller
                 'lead' => $lead,
                 'featured' => $featured,
                 'trending' => $trending,
-                'latest' => $this->listing()->whereNotIn('id', $shown)->take(4)->get(),
+                'latest' => $this->listing()->whereNotIn('id', $shown)->take(5)->get(),
                 'sections' => $sections,
             ];
         });

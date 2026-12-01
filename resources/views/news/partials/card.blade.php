@@ -7,8 +7,6 @@
     $size ??= 'card';
     $url = route('article', $post->slug);
     $showSection ??= true;
-    // Lists that need to stay light (the front page's lower blocks) leave the summary out.
-    $showSummary ??= ! in_array($size, ['text', 'compact']);
 @endphp
 <article @class([
     'group',
@@ -37,14 +35,12 @@
         ])>
             <a href="{{ $url }}" class="headline-link">{{ $post->title }}</a>
         </h3>
-        @if ($showSummary && $post->summary)
-            <p @class(['mt-2 text-muted', 'text-lg' => $size === 'lead', 'line-clamp-2 text-[0.95rem]' => $size === 'card', 'line-clamp-3 text-[0.95rem]' => $size === 'row'])>{{ $post->summary }}</p>
+        @if ($size !== 'text' && $post->summary)
+            <p @class(['mt-2 text-muted', 'text-lg' => $size === 'lead', 'line-clamp-3 text-[0.95rem]' => in_array($size, ['card', 'row']), 'line-clamp-2 text-sm' => $size === 'compact'])>{{ $post->summary }}</p>
         @endif
-        @if ($size !== 'compact')
-            <p class="meta mt-2">
-                @include('news.partials.when', ['date' => $post->published_at])
-                @if ($size === 'lead' && $post->author) · By {{ $post->author->name }} @endif
-            </p>
-        @endif
+        <p class="meta mt-2">
+            @include('news.partials.when', ['date' => $post->published_at])
+            @if ($size === 'lead' && $post->author) · By {{ $post->author->name }} @endif
+        </p>
     </div>
 </article>
